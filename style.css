@@ -1,0 +1,384 @@
+:root{
+  --ink: #2a1620;
+  --wine: #4a1e2b;
+  --aubergine: #2b1b2f;
+  --blush: #f0c9d3;
+  --gold: #c9a24a;
+  --ivory: #f8f1e9;
+  --rose: #b5657a;
+  --line: rgba(201,162,74,0.35);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background: var(--aubergine);
+  color: var(--ivory);
+  font-family:'Manrope', sans-serif;
+  overflow-x:hidden;
+}
+
+.display{ font-family:'Cormorant Garamond', serif; }
+
+@media (prefers-reduced-motion: no-preference){
+  .fade-up{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .fade-up.is-visible{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 6vh 6vw;
+  position:relative;
+}
+
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(181,101,122,0.22), transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(201,162,74,0.14), transparent 55%);
+  pointer-events:none;
+}
+
+.eyebrow{
+  font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+  letter-spacing: 0.35em;
+  text-transform:uppercase;
+  color: var(--gold);
+  margin-bottom: 1.6rem;
+  animation-delay: 0.1s;
+}
+
+.monogram{
+  width: clamp(90px, 12vw, 130px);
+  height: clamp(90px, 12vw, 130px);
+  margin-bottom: 1.8rem;
+  animation-delay: 0.2s;
+}
+
+.wordmark{
+  font-family:'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(3.2rem, 11vw, 7.5rem);
+  line-height: 0.95;
+  margin: 0;
+  background: linear-gradient(120deg, var(--blush) 0%, var(--gold) 55%, var(--blush) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation-delay: 0.35s;
+}
+
+.names-row{
+  display:flex;
+  align-items:center;
+  gap: clamp(0.8rem, 3vw, 1.6rem);
+  margin-top: 1.4rem;
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+  animation-delay: 0.5s;
+}
+.names-row .amp{ color: var(--rose); font-style: italic; font-size: 1.3em; }
+
+.tagline{
+  margin-top: 2.2rem;
+  max-width: 34ch;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  line-height:1.7;
+  color: rgba(248,241,233,0.75);
+  font-weight:300;
+  animation-delay: 0.65s;
+}
+
+.scroll-cue{
+  position:absolute;
+  bottom: 3.2rem;
+  left:50%;
+  transform: translateX(-50%);
+  width:1px; height:44px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation-delay: 1s;
+}
+
+/* ---------- RIBBON / STUB ---------- */
+.ribbon-section{
+  padding: 10vh 6vw;
+  display:flex;
+  justify-content:center;
+}
+
+.stub{
+  width:100%;
+  max-width: 560px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: clamp(2rem, 5vw, 3.2rem);
+  position:relative;
+  background: linear-gradient(180deg, rgba(201,162,74,0.05), transparent);
+}
+.stub::before, .stub::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  transform: translateY(-50%);
+  width: 22px; height: 22px;
+  background: var(--aubergine);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+.stub::before{ left:-11px; }
+.stub::after{ right:-11px; }
+
+.stub-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap: 1.5rem;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 1.6rem;
+  margin-bottom: 1.6rem;
+  flex-wrap:wrap;
+}
+
+.stub-label{
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform:uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.stub-value{
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-style: italic;
+}
+
+.stub-caption{
+  text-align:center;
+  font-size: 0.85rem;
+  color: rgba(248,241,233,0.6);
+  font-weight:300;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- LETTER ---------- */
+.letter-section{
+  padding: 8vh 6vw 12vh;
+  display:flex;
+  justify-content:center;
+}
+
+.letter{
+  max-width: 620px;
+  text-align:center;
+}
+
+.letter .kicker{
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform:uppercase;
+  color: var(--rose);
+  margin-bottom: 1.4rem;
+}
+
+.letter h2{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:500;
+  font-style: italic;
+  font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+  margin: 0 0 1.8rem;
+  color: var(--blush);
+}
+
+.letter p{
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.9;
+  font-weight:300;
+  color: rgba(248,241,233,0.85);
+  margin: 0 0 1.4rem;
+}
+
+.signature{
+  margin-top: 2.4rem;
+  font-family:'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  text-align:center;
+  padding: 5vh 6vw 6vh;
+  border-top: 1px solid var(--line);
+}
+footer .fm{
+  font-family:'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--blush);
+  margin-bottom: 0.5rem;
+}
+footer .fdate{
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform:uppercase;
+  color: rgba(248,241,233,0.45);
+}
+
+@media (max-width: 480px){
+  .stub-row{ flex-direction:column; align-items:flex-start; gap: 1.2rem; }
+}
+
+/* ---------- IMAGE SLOTS ---------- */
+/* To add a photo: replace the placeholder <div class="img-slot"> with
+   <img src="your-photo.jpg" alt="description"> using the same class,
+   or just set a background-image on the div. Sizing/rounding is handled for you. */
+
+.img-slot{
+  background: rgba(201,162,74,0.06);
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: rgba(248,241,233,0.35);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform:uppercase;
+  text-align:center;
+  padding: 1rem;
+  overflow:hidden;
+}
+.img-slot img,
+.img-slot video{
+  width:100%; height:100%;
+  object-fit: cover;
+  display:block;
+  border-radius: inherit;
+}
+
+.hero-photo{
+  width: clamp(180px, 32vw, 260px);
+  aspect-ratio: 3/4;
+  margin: 0 auto 2.2rem;
+  border-radius: 8px;
+}
+
+.gallery-section{
+  padding: 4vh 6vw 10vh;
+}
+.gallery-heading{
+  text-align:center;
+  margin-bottom: 2.4rem;
+}
+.gallery-heading .kicker{
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform:uppercase;
+  color: var(--rose);
+  margin-bottom: 1rem;
+}
+.gallery-heading h2{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:500;
+  font-style: italic;
+  font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+  margin: 0;
+  color: var(--blush);
+}
+
+.gallery-grid{
+  max-width: 900px;
+  margin: 0 auto;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.8rem, 2vw, 1.4rem);
+}
+.gallery-grid .img-slot{ aspect-ratio: 1/1; }
+.gallery-grid .img-slot:nth-child(2){ aspect-ratio: 1/1.3; grid-row: span 2; }
+
+@media (max-width: 560px){
+  .gallery-grid{ grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid .img-slot:nth-child(2){ grid-row: span 1; aspect-ratio: 1/1; }
+}
+
+/* ---------- SONG ---------- */
+.song-section{
+  display:flex;
+  justify-content:center;
+  padding: 0 6vw 10vh;
+}
+.song-card{
+  display:flex;
+  align-items:center;
+  gap: 1.4rem;
+  max-width: 480px;
+  width:100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.4rem 1.6rem;
+  background: linear-gradient(180deg, rgba(201,162,74,0.05), transparent);
+  color:inherit;
+}
+.song-art{
+  width: 64px; height: 64px;
+  flex-shrink:0;
+  border-radius: 6px;
+}
+.song-art::before{ content: "♪"; font-size:1.2rem; }
+.song-meta .stub-label{ margin-bottom: 0.3rem; }
+.song-title{
+  font-family:'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--ivory);
+}
+.song-artist{
+  font-size: 0.85rem;
+  color: rgba(248,241,233,0.6);
+  margin-top: 0.15rem;
+}
+.song-player{
+  margin-top: 0.75rem;
+}
+
+.song-player audio{
+  width: 100%;
+  max-width: 260px;
+}
+
+@media (max-width: 600px){
+  .hero{ padding: 8vh 5vw; min-height: 92vh; }
+  .wordmark{ font-size: clamp(2.6rem, 15vw, 4rem); }
+  .names-row{ flex-wrap: wrap; justify-content:center; }
+  .tagline{ max-width: 28ch; }
+  .stub{ padding: 1.6rem; }
+  .stub-value{ font-size: clamp(1.3rem, 6vw, 1.8rem); }
+  .letter p{ text-align:left; }
+  .song-card{ flex-direction: column; text-align:center; padding: 1.6rem 1.2rem; }
+}
+
+@media (max-width: 380px){
+  .wordmark{ font-size: 2.3rem; }
+  .hero-photo{ width: 150px; }
+  .gallery-grid{ grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+}
